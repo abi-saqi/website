@@ -97,7 +97,7 @@ export function Architecture() {
             <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
               Built to scale
             </span>
-            <h2 className="mt-3 max-w-md text-balance text-3xl font-semibold leading-[1.15] tracking-tight text-fg sm:text-4xl">
+            <h2 className="mt-3 max-w-md text-balance text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-fg sm:text-4xl">
               One request, seven layers, zero single points of failure
             </h2>
             <p className="mt-4 max-w-md text-sm leading-6 text-fg-muted sm:text-base">

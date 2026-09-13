@@ -31,7 +31,7 @@ const sources = [
     label: "Forms & landing pages",
     desc: "Progressive profiling, UTM-aware, no duplicate contacts",
     tag: "Auto de-dupe",
-    chip: "bg-teal/12 text-teal-dk",
+    chip: "bg-slate/12 text-slate",
   },
   {
     icon: InstagramIcon,

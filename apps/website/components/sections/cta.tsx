@@ -18,7 +18,7 @@ export function CTA() {
             <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary">
               <CalendarCheck className="h-5 w-5" />
             </span>
-            <h2 className="mt-6 text-balance text-3xl font-semibold tracking-tight text-fg sm:text-4xl md:text-5xl">
+            <h2 className="mt-6 text-balance text-3xl font-semibold tracking-[-0.03em] text-fg sm:text-4xl md:text-5xl">
               See your funnel run on one platform
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-balance text-base leading-7 text-fg-muted sm:text-lg">

@@ -237,7 +237,7 @@ Content-Type: application/json
               </span>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 className="mt-4 text-2xl font-semibold tracking-tight text-fg">
+              <h2 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-fg">
                 Every failure names itself
               </h2>
             </Reveal>

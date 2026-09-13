@@ -33,7 +33,7 @@ export function ProductHero({
           <Badge>{eyebrow}</Badge>
         </Reveal>
         <Reveal delay={0.05}>
-          <h1 className="mt-6 text-balance text-4xl font-semibold leading-[1.12] tracking-tight text-fg sm:text-5xl">
+          <h1 className="mt-6 text-balance text-4xl font-semibold leading-[1.12] tracking-[-0.03em] text-fg sm:text-5xl">
             {title}
           </h1>
         </Reveal>

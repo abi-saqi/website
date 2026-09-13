@@ -85,13 +85,11 @@ export function Hero() {
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
-          className="mt-7 max-w-4xl text-balance text-4xl font-semibold leading-[1.06] tracking-tight text-fg sm:text-6xl md:text-[4.25rem]"
+          className="mt-7 max-w-4xl text-balance text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-fg sm:text-6xl md:text-[4.25rem]"
         >
           One CRM for the whole
           <br />
-          <span className="bg-gradient-to-r from-e300 via-e400 to-teal bg-clip-text text-transparent">
-            revenue team.
-          </span>
+          revenue team.
         </motion.h1>
 
         <motion.p
@@ -100,9 +98,9 @@ export function Hero() {
           transition={{ duration: 0.55, delay: 0.16, ease: EASE }}
           className="mt-6 max-w-2xl text-balance text-lg leading-8 text-fg-muted"
         >
-          saqi.ai brings lead capture, qualification, campaigns, and the agent inbox onto one live
-          customer profile — so sales, marketing, and support stop working from four different
-          versions of the same customer.
+          Every marketing signal becomes a named opportunity. Capture, qualification, campaigns,
+          and the agent inbox sit on one live customer profile — so sales, marketing, and
+          support stop working from four different versions of the same customer.
         </motion.p>
 
         <motion.div
@@ -155,7 +153,10 @@ export function Hero() {
           {/* Fades the shot into the band so it does not end on a hard line. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#04100a] to-transparent"
+            // A functional scrim, not decoration — it fades the shot into the
+            // band. Tied to the ink ground so the two cannot drift apart.
+            style={{ backgroundImage: "linear-gradient(to top, var(--bg), transparent)" }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
           />
         </div>
 

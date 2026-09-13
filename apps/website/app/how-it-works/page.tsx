@@ -109,7 +109,7 @@ const journey = [
     time: "10:12 am",
     title: "It closes, and it is counted",
     body: "She buys. The sale is tied back to the Instagram ad that started it, so you know what that ad was actually worth.",
-    chip: "bg-teal/12 text-teal-dk",
+    chip: "bg-slate/12 text-slate",
   },
 ];
 

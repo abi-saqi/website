@@ -39,7 +39,7 @@ export function FeatureRow({
             </span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="mt-4 max-w-lg text-balance text-2xl font-semibold leading-tight tracking-tight text-fg sm:text-3xl">
+            <h2 className="mt-4 max-w-lg text-balance text-2xl font-semibold leading-tight tracking-[-0.03em] text-fg sm:text-3xl">
               {title}
             </h2>
           </Reveal>

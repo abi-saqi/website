@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
@@ -8,15 +8,19 @@ import { Footer } from "@/components/layout/footer";
 import { ThemeScript } from "@/components/layout/theme-script";
 import { LeadModalProvider } from "@/components/providers/lead-modal-provider";
 
-const inter = Inter({
-  variable: "--font-inter",
+/**
+ * Archivo, and only Archivo.
+ *
+ * The brand system specifies three weights of one family and no second Latin
+ * typeface anywhere — which rules out the separate mono that used to set
+ * numbers and IDs. Archivo carries tabular figures, so `.font-mono-tabular`
+ * now asks Archivo for aligned digits instead of loading JetBrains Mono. One
+ * family, aligned numerals, one less font request.
+ */
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -56,11 +60,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} h-full`} suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} h-full`} suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>
-      <body className="grain min-h-full flex flex-col bg-background text-foreground antialiased selection:bg-e300 selection:text-e900">
+      <body className="grain min-h-full flex flex-col bg-background text-foreground antialiased selection:bg-e200 selection:text-e900">
         <LeadModalProvider>
           <SmoothScroll>
             <ScrollProgress />

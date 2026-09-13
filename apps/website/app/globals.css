@@ -29,8 +29,6 @@
   --color-e700: var(--e700);
   --color-e800: var(--e800);
   --color-e900: var(--e900);
-  --color-teal: var(--teal);
-  --color-teal-dk: var(--teal-dk);
 
   --color-amber: var(--amber);
   --color-rose: var(--rose);
@@ -39,8 +37,8 @@
   --radius-r: var(--r);
   --radius-r-sm: var(--r-sm);
 
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-jetbrains);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
 
   --animate-marquee: marquee 32s linear infinite;
   --animate-marquee-fast: marquee 18s linear infinite;

@@ -99,7 +99,7 @@ export function DashboardShowcase() {
                   transition={{ duration: 0.3, ease: EASE }}
                   className="mt-8 border-t border-border pt-6"
                 >
-                  <h3 className="text-xl font-semibold tracking-tight text-fg">
+                  <h3 className="text-xl font-semibold tracking-[-0.03em] text-fg">
                     {screen.headline}
                   </h3>
                   <p className="mt-2.5 max-w-md text-sm leading-6 text-fg-muted">

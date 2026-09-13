@@ -44,7 +44,7 @@ const roiStats = [
     value: 92,
     suffix: "%",
     label: "Retention on managed accounts",
-    chip: "bg-teal/12 text-teal-dk",
+    chip: "bg-slate/12 text-slate",
   },
 ];
 
@@ -57,12 +57,10 @@ export default function UseCasesPage() {
             <Badge>Omnichannel · capture to revenue</Badge>
           </Reveal>
           <Reveal delay={0.05}>
-            <h1 className="mt-6 text-balance text-4xl font-semibold leading-[1.1] tracking-tight text-fg sm:text-5xl md:text-6xl">
+            <h1 className="mt-6 text-balance text-4xl font-semibold leading-[1.1] tracking-[-0.03em] text-fg sm:text-5xl md:text-6xl">
               Every channel in.
               <br />
-              <span className="bg-gradient-to-r from-e300 via-e400 to-teal bg-clip-text text-transparent">
-                One revenue number out.
-              </span>
+              One revenue number out.
             </h1>
           </Reveal>
           <Reveal delay={0.1}>

@@ -14,7 +14,7 @@ const pillars = [
     icon: ScrollText,
     title: "Hash-chained audit trail",
     desc: "Every mutation is logged and exportable to your SIEM. No message is ever dropped silently — every suppression carries a reason.",
-    chip: "bg-teal/12 text-teal-dk",
+    chip: "bg-slate/12 text-slate",
   },
   {
     icon: Globe2,

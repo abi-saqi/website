@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
-import { Menu, X, Sparkles, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
+import { Logo } from "@/components/ui/logo";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useLeadModal } from "@/components/providers/lead-modal-provider";
@@ -79,13 +80,10 @@ export function Navbar() {
           scrolled || products ? "glass" : "border border-transparent bg-transparent"
         )}
       >
-        <Link href="/#top" className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-r-sm bg-primary text-white">
-            <Sparkles className="h-4 w-4" />
-          </span>
-          <span className="text-[15px] font-semibold tracking-tight text-fg">
-            saqi<span className="text-primary">.ai</span>
-          </span>
+        <Link href="/#top" aria-label="saqi.ai home" className="focus-ring rounded-r-sm">
+          {/* The lockup reverses over the ink hero and returns to the ink cut
+              once the bar lifts onto glass, per the brand's two ground cuts. */}
+          <Logo size={26} tone={scrolled || products ? "ink" : "reversed"} className="text-fg" />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">

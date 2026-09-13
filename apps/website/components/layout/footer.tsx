@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Sparkles, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
+import { Logo } from "@/components/ui/logo";
 import { useLeadModal } from "@/components/providers/lead-modal-provider";
 
 /** Only destinations that actually exist are listed here. A dead `href="#"`
@@ -61,13 +62,8 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-6">
           <div className="col-span-2">
-            <Link href="/#top" className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-r-sm bg-primary text-white">
-                <Sparkles className="h-4 w-4" />
-              </span>
-              <span className="text-[15px] font-semibold tracking-tight text-fg">
-                saqi<span className="text-primary">.ai</span>
-              </span>
+            <Link href="/#top" aria-label="saqi.ai home" className="focus-ring rounded-r-sm">
+              <Logo size={26} className="text-fg" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-6 text-fg-muted">
               The omnichannel engagement platform that markets, captures, qualifies, and

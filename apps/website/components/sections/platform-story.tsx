@@ -107,7 +107,7 @@ export function PlatformStory() {
             <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
               How it works
             </span>
-            <h2 className="mt-3 max-w-lg text-balance text-3xl font-semibold leading-[1.15] tracking-tight text-fg sm:text-4xl">
+            <h2 className="mt-3 max-w-lg text-balance text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-fg sm:text-4xl">
               One continuous loop from first click to closed deal
             </h2>
 

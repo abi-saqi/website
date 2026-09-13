@@ -171,7 +171,7 @@ export const STAGES: Stage[] = [
     desc: "Scored & routed",
     color: "var(--primary)",
   },
-  { key: "convert", icon: HandCoins, label: "Convert", desc: "Deal won", color: "var(--teal)" },
+  { key: "convert", icon: HandCoins, label: "Convert", desc: "Deal won", color: "var(--e500)" },
   {
     key: "roi",
     icon: TrendingUp,

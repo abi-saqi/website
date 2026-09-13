@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     icon: Layers,
-    chip: "bg-teal/12 text-teal-dk",
+    chip: "bg-slate/12 text-slate",
     question: "Do we have to replace our CRM?",
     answer:
       "No. Salesforce, HubSpot, and Zoho stay your system of record — saqi.ai syncs contacts and pipeline both ways and adds the real-time layer (capture, scoring, sentiment) your CRM was never built for.",

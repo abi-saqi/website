@@ -9,11 +9,19 @@ import { TrendingUp, Smile, Meh, Frown } from "lucide-react";
 
 const sentimentBars = [62, 71, 58, 80, 74, 88, 91, 85, 93, 97, 90, 96];
 
+/**
+ * The funnel deliberately steps through ink, not green.
+ *
+ * Two green charts side by side each claim to be the important one, and the
+ * brand allows a single highlighted metric per screen. The sentiment trend
+ * takes the accent; the funnel darkens through the neutral ramp as it narrows,
+ * which reads as depth rather than as a second headline.
+ */
 const funnel = [
   { label: "Website visitors", value: 100, tone: "bg-border-strong" },
-  { label: "Leads captured", value: 34, tone: "bg-e400" },
-  { label: "Qualified (score ≥ 70)", value: 19, tone: "bg-e600" },
-  { label: "Meetings booked", value: 8, tone: "bg-e800" },
+  { label: "Leads captured", value: 34, tone: "bg-fg-dim" },
+  { label: "Qualified (score ≥ 70)", value: 19, tone: "bg-fg-muted" },
+  { label: "Meetings booked", value: 8, tone: "bg-primary" },
 ];
 
 const stats = [
@@ -65,7 +73,7 @@ export function Insights() {
                   <div key={i} className="flex flex-1 flex-col items-center gap-2 self-stretch">
                     <div className="relative w-full overflow-hidden rounded-t-sm bg-raised" style={{ height: "100%" }}>
                       <div
-                        className="absolute bottom-0 w-full rounded-t-sm bg-gradient-to-t from-e600 to-e400"
+                        className="absolute bottom-0 w-full rounded-t-sm bg-primary"
                         style={{ height: `${v * draw}%` }}
                       />
                     </div>

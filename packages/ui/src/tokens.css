@@ -1,42 +1,65 @@
 /**
- * The emerald design-token system — the single accent family shared by
- * every saqi.ai surface (website, console, agent desktop, widget host pages).
+ * saqi.ai design tokens.
+ *
+ * Derived from the "Orbit" brand system, not invented here. The identity is
+ * mono: one accent (Signal Green), one ink, one ground. Every value below
+ * traces to the brand guidelines —
+ *
+ *   SIGNAL GREEN  #14A05B   base accent, on a light ground
+ *   DEEP          #0B613A   accent text at paragraph size (the base is too
+ *                           light against ground for body copy)
+ *   400           #3ECB85   the accent on ink; the base green is too dark for
+ *                           dark surfaces
+ *   INK           #201E1D
+ *   GROUND        #F3F2F2
+ *
+ * The brand's hardest rule, and the one that shapes the whole site: green is
+ * never a background field larger than a button or a single stat tile. One
+ * green element per screen, plus the primary action. Dark bands are therefore
+ * neutral ink, never green-black, and the ambient washes are ink, not accent.
+ *
  * Do not introduce ad-hoc hex values in components; extend this file instead.
  */
 :root {
-  --e50: #ecfdf5;
-  --e100: #d1fae5;
-  --e200: #a7f3d0;
-  --e300: #6ee7b7;
-  --e400: #34d399;
-  --e500: #10b981;
-  --e600: #059669;
-  --e700: #047857;
-  --e800: #065f46;
-  --e900: #064e3b;
-  --teal: #0d9488;
-  --teal-dk: #0f766e;
+  /* Signal Green ramp. 400, 600 and 800 are the brand's published values; the
+     rest interpolate on the same hue so a step means the same weight anywhere. */
+  --e50: #edf9f2;
+  --e100: #d2f0e0;
+  --e200: #a6e2c3;
+  --e300: #72d0a1;
+  --e400: #3ecb85;
+  --e500: #19b267;
+  --e600: #14a05b;
+  --e700: #0f7f4a;
+  --e800: #0b613a;
+  --e900: #074427;
 
-  /* Light ramp is deliberately not white. The ground is a warm sage-stone
-     paper so that surfaces, glass, and section bands have something to sit
-     against — a near-white ground collapses all four steps into one sheet
-     and makes .glass invisible. Keep real distance between these four. */
-  --bg: #e9eee7;
-  --surface: #fbfcfa;
-  --elevated: #f2f6f0;
-  --raised: #dde5d9;
+  --ink: #201e1d;
+  --ground: #f3f2f2;
 
-  --border: #d5ded1;
-  --border-strong: #b6c4b0;
+  /* Light ramp, built on the brand ground rather than white so surfaces,
+     glass and section bands have something to sit against. */
+  --bg: #f3f2f2;
+  --surface: #ffffff;
+  --elevated: #f8f8f7;
+  --raised: #e9e8e7;
 
-  --fg: #131a16;
-  --fg-muted: #55665e;
-  --fg-dim: #7d8c83;
+  --border: #dedcdb;
+  --border-strong: #c3c0be;
+
+  --fg: #201e1d;
+  --fg-muted: #5a5654;
+  --fg-dim: #837e7b;
 
   --primary: var(--e600);
   --primary-hi: var(--e700);
   --primary-soft: var(--e50);
+  /* Accent at paragraph size. The base green clears 3:1 against ground —
+     enough for icons, large type and chrome, not for body copy. */
+  --primary-text: var(--e800);
 
+  /* Status roles. Not accents: the palette stays mono, and these only appear
+     to mean warning, destructive, or neutral-inactive. */
   --amber: #b45309;
   --rose: #be123c;
   --slate: #64748b;
@@ -44,69 +67,73 @@
   --r: 10px;
   --r-sm: 6px;
 
-  --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --sans: var(--font-archivo), ui-sans-serif, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* One family, per the brand: Archivo carries tabular figures, so numbers and
+     IDs get aligned digits without a second Latin typeface on the page. */
+  --mono: var(--sans);
 
-  --glass-bg: rgba(255, 255, 255, 0.6);
-  --glass-bg-strong: rgba(255, 255, 255, 0.82);
-  --glass-border: rgba(255, 255, 255, 0.75);
-  --glass-highlight: rgba(255, 255, 255, 0.85);
-  --glass-shadow: 0 10px 34px -14px rgba(24, 43, 33, 0.22);
+  --glass-bg: rgba(255, 255, 255, 0.66);
+  --glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(32, 30, 29, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 10px 34px -14px rgba(32, 30, 29, 0.18);
 
-  /* Ambient tints used for the soft color washes behind sections. They read
-     as light in light mode and are re-pointed to dimmer values in dark. */
-  --wash-primary: rgba(5, 150, 105, 0.09);
-  --wash-teal: rgba(13, 148, 136, 0.08);
-  --wash-amber: rgba(180, 83, 9, 0.06);
+  /* Ambient section washes. Ink, not accent — a large soft green field is
+     exactly what the brand forbids. */
+  --wash-a: rgba(32, 30, 29, 0.05);
+  --wash-b: rgba(32, 30, 29, 0.03);
 
   --background: var(--bg);
   --foreground: var(--fg);
 }
 
 :root[data-theme="dark"] {
-  --bg: #06100c;
-  --surface: #0b1712;
-  --elevated: #0f1e18;
-  --raised: #13251e;
-  --border: #1b3129;
-  --border-strong: #254539;
-  --fg: #eef7f2;
-  --fg-muted: #9db3aa;
-  --fg-dim: #6c8579;
-  --primary: var(--e500);
-  --primary-hi: var(--e400);
-  --primary-soft: rgba(16, 185, 129, 0.12);
-  --glass-bg: rgba(15, 30, 24, 0.55);
-  --glass-bg-strong: rgba(13, 26, 21, 0.78);
+  --bg: #141312;
+  --surface: #1c1b1a;
+  --elevated: #232120;
+  --raised: #2c2a28;
+  --border: #332f2d;
+  --border-strong: #4a4542;
+  --fg: #f5f3f2;
+  --fg-muted: #a8a29e;
+  --fg-dim: #7c7672;
+  --primary: var(--e400);
+  --primary-hi: var(--e300);
+  --primary-soft: rgba(62, 203, 133, 0.14);
+  --primary-text: var(--e300);
+  --glass-bg: rgba(44, 42, 40, 0.5);
+  --glass-bg-strong: rgba(28, 27, 26, 0.8);
   --glass-border: rgba(255, 255, 255, 0.09);
-  --glass-highlight: rgba(255, 255, 255, 0.07);
-  --glass-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.5);
-  --wash-primary: rgba(16, 185, 129, 0.1);
-  --wash-teal: rgba(13, 148, 136, 0.09);
-  --wash-amber: rgba(217, 119, 6, 0.07);
+  --glass-highlight: rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.6);
+  --wash-a: rgba(255, 255, 255, 0.04);
+  --wash-b: rgba(255, 255, 255, 0.025);
   --background: var(--bg);
   --foreground: var(--fg);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #06100c;
-    --surface: #0b1712;
-    --elevated: #0f1e18;
-    --raised: #13251e;
-    --border: #1b3129;
-    --border-strong: #254539;
-    --fg: #eef7f2;
-    --fg-muted: #9db3aa;
-    --fg-dim: #6c8579;
-    --primary: var(--e500);
-    --primary-hi: var(--e400);
-    --primary-soft: rgba(16, 185, 129, 0.12);
-    --glass-bg: rgba(15, 30, 24, 0.55);
-    --glass-bg-strong: rgba(13, 26, 21, 0.78);
+    --bg: #141312;
+    --surface: #1c1b1a;
+    --elevated: #232120;
+    --raised: #2c2a28;
+    --border: #332f2d;
+    --border-strong: #4a4542;
+    --fg: #f5f3f2;
+    --fg-muted: #a8a29e;
+    --fg-dim: #7c7672;
+    --primary: var(--e400);
+    --primary-hi: var(--e300);
+    --primary-soft: rgba(62, 203, 133, 0.14);
+    --primary-text: var(--e300);
+    --glass-bg: rgba(44, 42, 40, 0.5);
+    --glass-bg-strong: rgba(28, 27, 26, 0.8);
     --glass-border: rgba(255, 255, 255, 0.09);
-    --glass-highlight: rgba(255, 255, 255, 0.07);
-    --glass-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.5);
+    --glass-highlight: rgba(255, 255, 255, 0.06);
+    --glass-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.6);
+    --wash-a: rgba(255, 255, 255, 0.04);
+    --wash-b: rgba(255, 255, 255, 0.025);
     --background: var(--bg);
     --foreground: var(--fg);
   }
@@ -129,31 +156,31 @@
    --------------------------------------------------------------------------- */
 .ink,
 .on-ink {
-  --bg: #04100a;
-  --surface: #0a1b13;
-  --elevated: #0d2318;
-  --raised: #12301f;
+  --bg: #141413;
+  --surface: #1d1c1b;
+  --elevated: #242221;
+  --raised: #2e2b29;
 
-  --border: #1c3a29;
-  --border-strong: #2a5540;
+  --border: #35312f;
+  --border-strong: #4c4744;
 
-  --fg: #f0f8f3;
-  --fg-muted: #a3bdb0;
-  --fg-dim: #74907f;
+  --fg: #faf9f8;
+  --fg-muted: #ada7a3;
+  --fg-dim: #7f7975;
 
   --primary: var(--e400);
   --primary-hi: var(--e300);
-  --primary-soft: rgba(52, 211, 153, 0.14);
+  --primary-soft: rgba(62, 203, 133, 0.14);
+  --primary-text: var(--e300);
 
-  --glass-bg: rgba(18, 48, 31, 0.5);
-  --glass-bg-strong: rgba(10, 27, 19, 0.8);
+  --glass-bg: rgba(46, 43, 41, 0.5);
+  --glass-bg-strong: rgba(29, 28, 27, 0.82);
   --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.07);
   --glass-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.7);
 
-  --wash-primary: rgba(52, 211, 153, 0.11);
-  --wash-teal: rgba(20, 184, 166, 0.1);
-  --wash-amber: rgba(245, 158, 11, 0.07);
+  --wash-a: rgba(255, 255, 255, 0.05);
+  --wash-b: rgba(255, 255, 255, 0.03);
 }
 
 /* `.ink` paints the band. `.on-ink` only re-points the tokens, for elements
@@ -177,9 +204,10 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image:
-    radial-gradient(70% 45% at 50% 0%, rgba(16, 185, 129, 0.2), transparent 72%),
-    radial-gradient(45% 40% at 88% 100%, rgba(13, 148, 136, 0.14), transparent 70%);
+  /* A neutral lift off the top edge so the band is not a flat rectangle. This
+     used to be two wide emerald radials, which broke the brand's rule that
+     green is never a background field larger than a button. */
+  background-image: radial-gradient(75% 50% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 70%);
 }
 .ink-grid::after {
   content: "";
@@ -259,9 +287,13 @@
   border-color: var(--border);
 }
 
+/* Aligned digits for numbers, IDs and metrics. The name is kept so the ~40
+   call sites do not churn, but there is no monospace family any more: the
+   brand allows one Latin typeface, and Archivo has tabular figures. */
 .font-mono-tabular {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .text-balance {
@@ -306,13 +338,13 @@
    and below its content, with no z-index or stacking-context involvement. */
 .wash {
   background-image:
-    radial-gradient(60% 55% at 12% 8%, var(--wash-primary), transparent 70%),
-    radial-gradient(55% 50% at 88% 92%, var(--wash-teal), transparent 70%);
+    radial-gradient(60% 55% at 12% 8%, var(--wash-a), transparent 70%),
+    radial-gradient(55% 50% at 88% 92%, var(--wash-b), transparent 70%);
 }
 .wash-warm {
   background-image:
-    radial-gradient(55% 50% at 85% 10%, var(--wash-amber), transparent 70%),
-    radial-gradient(60% 55% at 10% 90%, var(--wash-primary), transparent 70%);
+    radial-gradient(55% 50% at 85% 10%, var(--wash-b), transparent 70%),
+    radial-gradient(60% 55% at 10% 90%, var(--wash-a), transparent 70%);
 }
 
 
@@ -331,34 +363,14 @@
   border-radius: inherit;
   opacity: 0;
   transition: opacity 0.3s ease;
-  background: radial-gradient(
-    480px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    var(--e300) 0%,
-    transparent 60%
-  );
-}
-:root[data-theme="dark"] .spotlight::before {
-  background: radial-gradient(
-    480px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    var(--e500) 0%,
-    transparent 60%
-  );
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .spotlight::before {
-    background: radial-gradient(
-      480px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-      var(--e500) 0%,
-      transparent 60%
-    );
-  }
+  background: radial-gradient(480px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--wash-a) 0%, transparent 60%);
 }
 .spotlight:hover::before {
   opacity: 0.14;
 }
 
 ::selection {
-  background: var(--e300);
+  background: var(--e200);
   color: var(--e900);
 }
 
