@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { IconBulletList } from "@/components/ui/icon-bullet";
+import { EASE } from "@/lib/motion";
 
 const steps = [
   {
@@ -106,7 +107,7 @@ export function PlatformStory() {
             <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
               How it works
             </span>
-            <h2 className="mt-3 max-w-lg text-balance text-3xl font-semibold leading-[1.15] tracking-tight text-fg sm:text-4xl">
+            <h2 className="mt-3 max-w-lg text-balance text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-fg sm:text-4xl">
               One continuous loop from first click to closed deal
             </h2>
 
@@ -146,7 +147,7 @@ export function PlatformStory() {
                         opacity: isActive ? 1 : 0,
                         marginTop: isActive ? 8 : 0,
                       }}
-                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.35, ease: EASE }}
                       className="overflow-hidden"
                     >
                       <h3 className="text-lg font-semibold text-fg sm:text-xl">{step.title}</h3>
@@ -169,7 +170,7 @@ export function PlatformStory() {
                     opacity: i === active ? 1 : 0,
                     y: i === active ? 0 : 16,
                   }}
-                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.4, ease: EASE }}
                   className="absolute inset-0 flex flex-col p-7"
                   style={{ pointerEvents: i === active ? "auto" : "none" }}
                 >
@@ -200,7 +201,7 @@ export function PlatformStory() {
                             className={cn("h-full rounded-full", toneClass[row.tone])}
                             initial={{ width: 0 }}
                             animate={{ width: i === active ? `${row.value}%` : 0 }}
-                            transition={{ delay: ri * 0.08 + 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                            transition={{ delay: ri * 0.08 + 0.1, duration: 0.6, ease: EASE }}
                           />
                         </div>
                       </motion.div>

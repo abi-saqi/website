@@ -1,38 +1,65 @@
 /**
- * The emerald design-token system — the single accent family shared by
- * every saqi.ai surface (website, console, agent desktop, widget host pages).
+ * saqi.ai design tokens.
+ *
+ * Derived from the "Orbit" brand system, not invented here. The identity is
+ * mono: one accent (Signal Green), one ink, one ground. Every value below
+ * traces to the brand guidelines —
+ *
+ *   SIGNAL GREEN  #14A05B   base accent, on a light ground
+ *   DEEP          #0B613A   accent text at paragraph size (the base is too
+ *                           light against ground for body copy)
+ *   400           #3ECB85   the accent on ink; the base green is too dark for
+ *                           dark surfaces
+ *   INK           #201E1D
+ *   GROUND        #F3F2F2
+ *
+ * The brand's hardest rule, and the one that shapes the whole site: green is
+ * never a background field larger than a button or a single stat tile. One
+ * green element per screen, plus the primary action. Dark bands are therefore
+ * neutral ink, never green-black, and the ambient washes are ink, not accent.
+ *
  * Do not introduce ad-hoc hex values in components; extend this file instead.
  */
 :root {
-  --e50: #ecfdf5;
-  --e100: #d1fae5;
-  --e200: #a7f3d0;
-  --e300: #6ee7b7;
-  --e400: #34d399;
-  --e500: #10b981;
-  --e600: #059669;
-  --e700: #047857;
-  --e800: #065f46;
-  --e900: #064e3b;
-  --teal: #0d9488;
-  --teal-dk: #0f766e;
+  /* Signal Green ramp. 400, 600 and 800 are the brand's published values; the
+     rest interpolate on the same hue so a step means the same weight anywhere. */
+  --e50: #edf9f2;
+  --e100: #d2f0e0;
+  --e200: #a6e2c3;
+  --e300: #72d0a1;
+  --e400: #3ecb85;
+  --e500: #19b267;
+  --e600: #14a05b;
+  --e700: #0f7f4a;
+  --e800: #0b613a;
+  --e900: #074427;
 
-  --bg: #f3f5f4;
+  --ink: #201e1d;
+  --ground: #f3f2f2;
+
+  /* Light ramp, built on the brand ground rather than white so surfaces,
+     glass and section bands have something to sit against. */
+  --bg: #f3f2f2;
   --surface: #ffffff;
-  --elevated: #f7f9f8;
-  --raised: #edf1ef;
+  --elevated: #f8f8f7;
+  --raised: #e9e8e7;
 
-  --border: #e2e7e4;
-  --border-strong: #c9d2cd;
+  --border: #dedcdb;
+  --border-strong: #c3c0be;
 
-  --fg: #111917;
-  --fg-muted: #5a6b64;
-  --fg-dim: #8a968f;
+  --fg: #201e1d;
+  --fg-muted: #5a5654;
+  --fg-dim: #837e7b;
 
   --primary: var(--e600);
   --primary-hi: var(--e700);
   --primary-soft: var(--e50);
+  /* Accent at paragraph size. The base green clears 3:1 against ground —
+     enough for icons, large type and chrome, not for body copy. */
+  --primary-text: var(--e800);
 
+  /* Status roles. Not accents: the palette stays mono, and these only appear
+     to mean warning, destructive, or neutral-inactive. */
   --amber: #b45309;
   --rose: #be123c;
   --slate: #64748b;
@@ -40,62 +67,225 @@
   --r: 10px;
   --r-sm: 6px;
 
-  --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --sans: var(--font-archivo), ui-sans-serif, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* One family, per the brand: Archivo carries tabular figures, so numbers and
+     IDs get aligned digits without a second Latin typeface on the page. */
+  --mono: var(--sans);
 
-  --glass-bg: rgba(255, 255, 255, 0.55);
-  --glass-bg-strong: rgba(255, 255, 255, 0.78);
-  --glass-border: rgba(255, 255, 255, 0.6);
-  --glass-highlight: rgba(255, 255, 255, 0.7);
-  --glass-shadow: 0 8px 32px -12px rgba(17, 25, 23, 0.14);
+  --glass-bg: rgba(255, 255, 255, 0.66);
+  --glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(32, 30, 29, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 10px 34px -14px rgba(32, 30, 29, 0.18);
+
+  /* Ambient section washes. Ink, not accent — a large soft green field is
+     exactly what the brand forbids. */
+  --wash-a: rgba(20, 160, 91, 0.09);
+  --wash-b: rgba(15, 127, 74, 0.06);
 
   --background: var(--bg);
   --foreground: var(--fg);
 }
 
 :root[data-theme="dark"] {
-  --bg: #06100c;
-  --surface: #0b1712;
-  --elevated: #0f1e18;
-  --raised: #13251e;
-  --border: #1b3129;
-  --border-strong: #254539;
-  --fg: #eef7f2;
-  --fg-muted: #9db3aa;
-  --fg-dim: #6c8579;
-  --primary: var(--e500);
-  --primary-hi: var(--e400);
-  --primary-soft: rgba(16, 185, 129, 0.12);
-  --glass-bg: rgba(15, 30, 24, 0.55);
-  --glass-bg-strong: rgba(13, 26, 21, 0.78);
+  --bg: #141312;
+  --surface: #1c1b1a;
+  --elevated: #232120;
+  --raised: #2c2a28;
+  --border: #332f2d;
+  --border-strong: #4a4542;
+  --fg: #f5f3f2;
+  --fg-muted: #a8a29e;
+  --fg-dim: #7c7672;
+  --primary: var(--e400);
+  --primary-hi: var(--e300);
+  --primary-soft: rgba(62, 203, 133, 0.14);
+  --primary-text: var(--e300);
+  --glass-bg: rgba(44, 42, 40, 0.5);
+  --glass-bg-strong: rgba(28, 27, 26, 0.8);
   --glass-border: rgba(255, 255, 255, 0.09);
-  --glass-highlight: rgba(255, 255, 255, 0.07);
-  --glass-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.5);
+  --glass-highlight: rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.6);
+  --wash-a: rgba(62, 203, 133, 0.1);
+  --wash-b: rgba(20, 160, 91, 0.07);
   --background: var(--bg);
   --foreground: var(--fg);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #06100c;
-    --surface: #0b1712;
-    --elevated: #0f1e18;
-    --raised: #13251e;
-    --border: #1b3129;
-    --border-strong: #254539;
-    --fg: #eef7f2;
-    --fg-muted: #9db3aa;
-    --fg-dim: #6c8579;
-    --primary: var(--e500);
-    --primary-hi: var(--e400);
-    --primary-soft: rgba(16, 185, 129, 0.12);
-    --glass-bg: rgba(15, 30, 24, 0.55);
-    --glass-bg-strong: rgba(13, 26, 21, 0.78);
+    --bg: #141312;
+    --surface: #1c1b1a;
+    --elevated: #232120;
+    --raised: #2c2a28;
+    --border: #332f2d;
+    --border-strong: #4a4542;
+    --fg: #f5f3f2;
+    --fg-muted: #a8a29e;
+    --fg-dim: #7c7672;
+    --primary: var(--e400);
+    --primary-hi: var(--e300);
+    --primary-soft: rgba(62, 203, 133, 0.14);
+    --primary-text: var(--e300);
+    --glass-bg: rgba(44, 42, 40, 0.5);
+    --glass-bg-strong: rgba(28, 27, 26, 0.8);
     --glass-border: rgba(255, 255, 255, 0.09);
-    --glass-highlight: rgba(255, 255, 255, 0.07);
-    --glass-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.5);
+    --glass-highlight: rgba(255, 255, 255, 0.06);
+    --glass-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.6);
+    --wash-a: rgba(62, 203, 133, 0.1);
+    --wash-b: rgba(20, 160, 91, 0.07);
     --background: var(--bg);
     --foreground: var(--fg);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Inverted "ink" bands.
+
+   A page built from a single value reads as a document, not a product. Every
+   enterprise site we benchmark against (Yellow.ai, Gupshup, Braze, Twilio)
+   breaks the scroll with deep bands that the light product imagery then glows
+   against.
+
+   `.ink` re-points the whole token set on a subtree rather than adding new
+   utilities, so every component inside it — `text-fg`, `bg-surface`, `.glass`,
+   `border-border` — inverts with no markup change, and a section can be moved
+   onto or off the band by editing one class. It is value-locked: unlike the
+   `[data-theme]` blocks it does NOT follow the user's theme, because the band
+   has to stay dark in light mode to do its job.
+   --------------------------------------------------------------------------- */
+.ink,
+.on-ink {
+  /* A green-black, not a neutral black: the ground is ink carrying a trace of
+     Signal Green so the dark bands read as saqi's dark rather than as any
+     product's dark. Hues are pulled from #14A05B, not from the old emerald. */
+  --bg: #071410;
+  --surface: #0d1d17;
+  --elevated: #11241c;
+  --raised: #163024;
+
+  --border: #1d3a2d;
+  --border-strong: #2c5642;
+
+  --fg: #f4faf6;
+  --fg-muted: #a6bdb0;
+  --fg-dim: #78907f;
+
+  --primary: var(--e400);
+  --primary-hi: var(--e300);
+  --primary-soft: rgba(62, 203, 133, 0.14);
+  --primary-text: var(--e300);
+
+  --glass-bg: rgba(22, 48, 36, 0.5);
+  --glass-bg-strong: rgba(13, 29, 23, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.07);
+  --glass-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.7);
+
+  --wash-a: rgba(62, 203, 133, 0.1);
+  --wash-b: rgba(20, 160, 91, 0.08);
+}
+
+/* `.ink` paints the band. `.on-ink` only re-points the tokens, for elements
+   that sit *over* a band without owning it — the transparent navbar at the
+   top of a page, which would otherwise render near-black text on near-black. */
+.ink {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* The band needs its own light so it does not read as a flat black rectangle:
+   a low emerald horizon at the top edge and a faint grid, both non-interactive
+   and both beneath the content. */
+.ink-glow {
+  position: relative;
+  isolation: isolate;
+}
+.ink-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Two soft Signal Green blooms. This is atmosphere rather than a filled
+     panel — the accent stays reserved for the primary action, the live dot and
+     one highlighted metric, and nothing here is opaque enough to read as a
+     green field. */
+  background-image:
+    radial-gradient(70% 45% at 50% 0%, rgba(62, 203, 133, 0.16), transparent 72%),
+    radial-gradient(45% 40% at 88% 100%, rgba(20, 160, 91, 0.12), transparent 70%);
+}
+.ink-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black, transparent);
+}
+
+/* ---------------------------------------------------------------------------
+   Surface materials.
+
+   `.shot-frame` gives product screenshots a rim and a deep drop so they sit in
+   front of an ink band rather than on it; `.glass` / `.glass-strong` are the
+   two card materials.
+
+   These live in `@layer components` on purpose. Tailwind puts its utilities in
+   `@layer utilities`, and unlayered CSS beats *any* layered CSS — so while
+   these rules sat outside a layer, their `border` and `box-shadow` silently
+   won against every utility on the same element. A `focus-visible:ring-*` on a
+   `.glass` button produced no ring at all, and a `border-primary/30` next to
+   `.glass-strong` did nothing. Layering them makes utilities override as an
+   author would expect.
+   --------------------------------------------------------------------------- */
+@layer components {
+  /* The house focus indicator.
+     Written as a literal outline rather than Tailwind's `ring-*` utilities:
+     those compose `box-shadow` out of a chain of `--tw-*` custom properties,
+     which does not resolve reliably on these elements, and a box-shadow ring
+     also collides with the box-shadow the card materials below already use.
+     An outline is independent of both, and WCAG 2.2 AA wants a visible focus
+     indicator regardless of how it is drawn. */
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .shot-frame {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r);
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.04),
+      0 40px 90px -30px rgba(0, 0, 0, 0.55),
+      0 12px 32px -16px rgba(0, 0, 0, 0.4);
+  }
+
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-highlight),
+      var(--glass-shadow);
+  }
+
+  .glass-strong {
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-highlight),
+      var(--glass-shadow);
   }
 }
 
@@ -103,55 +293,66 @@
   border-color: var(--border);
 }
 
+/* Aligned digits for numbers, IDs and metrics. The name is kept so the ~40
+   call sites do not churn, but there is no monospace family any more: the
+   brand allows one Latin typeface, and Archivo has tabular figures. */
 .font-mono-tabular {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .text-balance {
   text-wrap: balance;
 }
 
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid var(--glass-border);
-  box-shadow:
-    inset 0 1px 0 0 var(--glass-highlight),
-    var(--glass-shadow);
-}
 
+/* Paper tooth. On a light ground `overlay` barely shifts anything, so light
+   mode multiplies the noise (darkens it into the sage) while dark mode
+   overlays it (lifts it out of the near-black). Same texture, opposite math. */
 .grain {
   position: relative;
 }
 .grain::after {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
+  /* Above section backgrounds (which are un-layered) so the tooth reads on
+     every band, but below the navbar (z-50) and modals (z-100) so it never
+     films over a dialog. Kept low enough not to dull the product imagery. */
+  z-index: 1;
   pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.075;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 :root[data-theme="dark"] .grain::after {
   opacity: 0.05;
+  mix-blend-mode: overlay;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .grain::after {
     opacity: 0.05;
+    mix-blend-mode: overlay;
   }
 }
 
-.glass-strong {
-  background: var(--glass-bg-strong);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid var(--glass-border);
-  box-shadow:
-    inset 0 1px 0 0 var(--glass-highlight),
-    var(--glass-shadow);
+/* Ambient section wash — a soft off-center color bloom that keeps large flat
+   bands from reading as blank sheets. Applied as background-image layers
+   rather than a pseudo-element: background-image composites directly above
+   the element's own background-color (so it works on a `bg-elevated` band)
+   and below its content, with no z-index or stacking-context involvement. */
+.wash {
+  background-image:
+    radial-gradient(60% 55% at 12% 8%, var(--wash-a), transparent 70%),
+    radial-gradient(55% 50% at 88% 92%, var(--wash-b), transparent 70%);
 }
+.wash-warm {
+  background-image:
+    radial-gradient(55% 50% at 85% 10%, var(--wash-b), transparent 70%),
+    radial-gradient(60% 55% at 10% 90%, var(--wash-a), transparent 70%);
+}
+
 
 /* Cursor-follow spotlight: set --spot-x / --spot-y (px, relative to the
    element) from a mousemove handler; the glow is layered as ::before so it
@@ -168,34 +369,14 @@
   border-radius: inherit;
   opacity: 0;
   transition: opacity 0.3s ease;
-  background: radial-gradient(
-    480px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    var(--e300) 0%,
-    transparent 60%
-  );
-}
-:root[data-theme="dark"] .spotlight::before {
-  background: radial-gradient(
-    480px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    var(--e500) 0%,
-    transparent 60%
-  );
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .spotlight::before {
-    background: radial-gradient(
-      480px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-      var(--e500) 0%,
-      transparent 60%
-    );
-  }
+  background: radial-gradient(480px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--e300) 0%, transparent 60%);
 }
 .spotlight:hover::before {
   opacity: 0.14;
 }
 
 ::selection {
-  background: var(--e300);
+  background: var(--e200);
   color: var(--e900);
 }
 
@@ -214,6 +395,71 @@
   }
   :root:not([data-theme="light"]) .theme-icon-moon {
     display: inline-flex;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Loader keyframes — "the mark in motion".
+
+   Transcribed from the brand's loader system, which extends the identity
+   guidelines with its own motion rules:
+
+     - One spinner per view.
+     - The node NEVER orbits. Only the arc rotates; the green centre pulses,
+       fades or appears. Never spin the whole logo as one unit. (This is what
+       the static misuse panel's "no rotating the arc" means in practice — a
+       tilted lockup is misuse; a turning arc around a fixed node is the
+       sanctioned loader.)
+     - Easing is cubic-bezier(.5,.1,.4,.9) at 24px and above, linear below
+       20px, never `ease`.
+     - 1.0-1.6s per loop, and nothing at all under 150ms of expected wait.
+     - Stroke compensates as it shrinks: 12 at 48px, 14 at 24px, 16-17 at 14px.
+
+   They live here rather than in the website app because the console needs the
+   same six loaders.
+   --------------------------------------------------------------------------- */
+@keyframes sq-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sq-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.55);
+    opacity: 0.55;
+  }
+}
+@keyframes sq-fade {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes sq-trace {
+  0% {
+    stroke-dashoffset: 176;
+  }
+  50% {
+    stroke-dashoffset: 44;
+  }
+  100% {
+    stroke-dashoffset: -88;
+  }
+}
+@keyframes sq-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
   }
 }
 

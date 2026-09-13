@@ -8,15 +8,17 @@ import { ArrowRight, CalendarCheck } from "lucide-react";
 export function CTA() {
   const { openDemo, openSales } = useLeadModal();
   return (
-    <section id="demo" className="relative overflow-hidden py-28 sm:py-36">
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,var(--primary-soft),transparent)]" />
+    <section
+      id="demo"
+      className="ink ink-glow ink-grid relative overflow-hidden py-28 sm:py-32"
+    >
       <div className="mx-auto max-w-4xl px-6 sm:px-8">
         <Reveal>
           <div className="glass-strong rounded-r px-6 py-14 text-center sm:px-14 sm:py-16">
             <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary">
               <CalendarCheck className="h-5 w-5" />
             </span>
-            <h2 className="mt-6 text-balance text-3xl font-semibold tracking-tight text-fg sm:text-4xl md:text-5xl">
+            <h2 className="mt-6 text-balance text-3xl font-semibold tracking-[-0.03em] text-fg sm:text-4xl md:text-5xl">
               See your funnel run on one platform
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-balance text-base leading-7 text-fg-muted sm:text-lg">

@@ -1,48 +1,73 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
-import { ScrollProgress } from "@/components/layout/scroll-progress";
+import { JourneyRail } from "@/components/layout/journey-rail";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ThemeScript } from "@/components/layout/theme-script";
 import { LeadModalProvider } from "@/components/providers/lead-modal-provider";
 
-const inter = Inter({
-  variable: "--font-inter",
+/**
+ * Archivo, and only Archivo.
+ *
+ * The brand system specifies three weights of one family and no second Latin
+ * typeface anywhere — which rules out the separate mono that used to set
+ * numbers and IDs. Archivo carries tabular figures, so `.font-mono-tabular`
+ * now asks Archivo for aligned digits instead of loading JetBrains Mono. One
+ * family, aligned numerals, one less font request.
+ */
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  display: "swap",
-});
+const title = "Saqi.ai — Omnichannel CRM for sales and marketing teams";
+const description =
+  "One CRM for the whole revenue team: pipeline and deal automation, campaigns and nudges, and an agent inbox spanning website, WhatsApp, Instagram, RCS, voice, and ads — all on a single live customer profile.";
 
 export const metadata: Metadata = {
-  title: "Saqi.ai — Capture, Qualify, and Convert Leads in Real Time",
-  description:
-    "One platform to market, capture, qualify, and convert leads across your website, WhatsApp, and social media — with real-time sentiment insight and a scalable engine built for enterprise sales and marketing teams.",
+  title,
+  description,
   metadataBase: new URL("https://saqi.ai"),
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Saqi.ai — Capture, Qualify, and Convert Leads in Real Time",
+    title,
     description:
       "The omnichannel engagement platform that unifies lead capture, qualification, campaigns, and real-time customer insight in one place.",
     type: "website",
+    url: "/",
+    siteName: "Saqi.ai",
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Saqi.ai — Market. Capture. Qualify. Convert, in real time.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description:
+      "The omnichannel engagement platform that unifies lead capture, qualification, campaigns, and real-time customer insight in one place.",
+    images: ["/og.jpg"],
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} h-full`} suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} h-full`} suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>
-      <body className="grain min-h-full flex flex-col bg-background text-foreground antialiased selection:bg-e300 selection:text-e900">
+      <body className="grain min-h-full flex flex-col bg-background text-foreground antialiased selection:bg-e200 selection:text-e900">
         <LeadModalProvider>
           <SmoothScroll>
-            <ScrollProgress />
+            <JourneyRail />
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
