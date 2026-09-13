@@ -392,6 +392,71 @@
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Loader keyframes — "the mark in motion".
+
+   Transcribed from the brand's loader system, which extends the identity
+   guidelines with its own motion rules:
+
+     - One spinner per view.
+     - The node NEVER orbits. Only the arc rotates; the green centre pulses,
+       fades or appears. Never spin the whole logo as one unit. (This is what
+       the static misuse panel's "no rotating the arc" means in practice — a
+       tilted lockup is misuse; a turning arc around a fixed node is the
+       sanctioned loader.)
+     - Easing is cubic-bezier(.5,.1,.4,.9) at 24px and above, linear below
+       20px, never `ease`.
+     - 1.0-1.6s per loop, and nothing at all under 150ms of expected wait.
+     - Stroke compensates as it shrinks: 12 at 48px, 14 at 24px, 16-17 at 14px.
+
+   They live here rather than in the website app because the console needs the
+   same six loaders.
+   --------------------------------------------------------------------------- */
+@keyframes sq-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sq-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.55);
+    opacity: 0.55;
+  }
+}
+@keyframes sq-fade {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes sq-trace {
+  0% {
+    stroke-dashoffset: 176;
+  }
+  50% {
+    stroke-dashoffset: 44;
+  }
+  100% {
+    stroke-dashoffset: -88;
+  }
+}
+@keyframes sq-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);

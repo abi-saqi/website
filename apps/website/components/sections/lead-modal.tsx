@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CalendarCheck, CheckCircle2 } from "lucide-react";
 import { Modal } from "@/components/ui/modal";
 import { Button } from "@/components/ui/button";
+import { Loader, useDelayedPending } from "@saqi/ui";
 import { DASHBOARDS } from "@/lib/dashboards";
 import { cn } from "@/lib/utils";
 
@@ -86,6 +87,8 @@ const copy = {
 
 export function LeadModal({ mode, onClose }: { mode: Mode; onClose: () => void }) {
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
+  const submitting = status === "submitting";
+  const showPending = useDelayedPending(submitting);
   const [prevMode, setPrevMode] = useState(mode);
 
   if (mode !== prevMode) {
@@ -212,8 +215,14 @@ export function LeadModal({ mode, onClose }: { mode: Mode; onClose: () => void }
                 Something went wrong sending that — try again, or email sales@saqi.ai directly.
               </p>
             )}
-            <Button size="lg" className="mt-2 w-full justify-center" disabled={status === "submitting"}>
-              {status === "submitting" ? "Sending…" : c.submitLabel}
+            {/* The 6d inline loader: 15px, so the node is dropped and the
+                arc goes linear, in `current` tone so it takes the button's own
+                foreground on the green fill. Held back 150ms — the brand's
+                rule is to show nothing under that, because a spinner that
+                appears and vanishes inside two frames reads as a glitch. */}
+            <Button size="lg" className="mt-2 w-full justify-center" disabled={submitting}>
+              {showPending && <Loader size={15} tone="current" label="Sending your request" />}
+              {submitting ? "Sending…" : c.submitLabel}
             </Button>
           </form>
         </>
