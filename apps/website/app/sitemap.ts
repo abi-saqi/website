@@ -13,6 +13,11 @@ const LAST_MODIFIED = "2026-08-12";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
+    "/platform",
+    "/platform/journeys",
+    "/platform/workflows",
+    "/platform/campaigns",
+    "/platform/ai",
     "/products/sales",
     "/products/marketing",
     "/how-it-works",
