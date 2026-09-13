@@ -65,7 +65,7 @@ export default function PlatformPage() {
         stats={FUNNEL_HEADLINE}
       />
 
-      <section className="border-t border-border py-20 sm:py-24">
+      <section id="funnel" className="border-t border-border py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-6 sm:px-8">
           <SectionHeading
             eyebrow="The funnel"
@@ -78,7 +78,7 @@ export default function PlatformPage() {
         </div>
       </section>
 
-      <section className="ink ink-glow relative border-t border-border py-20 sm:py-24">
+      <section id="surfaces" className="ink ink-glow relative border-t border-border py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-6 sm:px-8">
           <SectionHeading
             eyebrow="Four surfaces, one loop"
@@ -121,7 +121,7 @@ export default function PlatformPage() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-24">
+      <section id="one-lead" className="py-20 sm:py-24">
         <div className="mx-auto max-w-4xl px-6 sm:px-8">
           <SectionHeading
             eyebrow="One lead, end to end"

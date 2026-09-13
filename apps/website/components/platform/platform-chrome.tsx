@@ -29,7 +29,7 @@ export function PlatformHeader({
   stats?: { label: string; value: string; delta?: string }[];
 }) {
   return (
-    <section className="ink ink-glow relative overflow-hidden pb-14 pt-32 sm:pt-36">
+    <section id="top" className="ink ink-glow relative overflow-hidden pb-14 pt-32 sm:pt-36">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <Reveal>
           <nav

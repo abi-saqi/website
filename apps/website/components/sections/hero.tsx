@@ -89,7 +89,9 @@ export function Hero() {
         >
           One CRM for the whole
           <br />
-          revenue team.
+          <span className="bg-gradient-to-r from-e300 via-e400 to-e500 bg-clip-text text-transparent">
+            revenue team.
+          </span>
         </motion.h1>
 
         <motion.p

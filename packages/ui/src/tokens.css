@@ -80,8 +80,8 @@
 
   /* Ambient section washes. Ink, not accent — a large soft green field is
      exactly what the brand forbids. */
-  --wash-a: rgba(32, 30, 29, 0.05);
-  --wash-b: rgba(32, 30, 29, 0.03);
+  --wash-a: rgba(20, 160, 91, 0.09);
+  --wash-b: rgba(15, 127, 74, 0.06);
 
   --background: var(--bg);
   --foreground: var(--fg);
@@ -106,8 +106,8 @@
   --glass-border: rgba(255, 255, 255, 0.09);
   --glass-highlight: rgba(255, 255, 255, 0.06);
   --glass-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.6);
-  --wash-a: rgba(255, 255, 255, 0.04);
-  --wash-b: rgba(255, 255, 255, 0.025);
+  --wash-a: rgba(62, 203, 133, 0.1);
+  --wash-b: rgba(20, 160, 91, 0.07);
   --background: var(--bg);
   --foreground: var(--fg);
 }
@@ -132,8 +132,8 @@
     --glass-border: rgba(255, 255, 255, 0.09);
     --glass-highlight: rgba(255, 255, 255, 0.06);
     --glass-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.6);
-    --wash-a: rgba(255, 255, 255, 0.04);
-    --wash-b: rgba(255, 255, 255, 0.025);
+    --wash-a: rgba(62, 203, 133, 0.1);
+    --wash-b: rgba(20, 160, 91, 0.07);
     --background: var(--bg);
     --foreground: var(--fg);
   }
@@ -156,31 +156,34 @@
    --------------------------------------------------------------------------- */
 .ink,
 .on-ink {
-  --bg: #141413;
-  --surface: #1d1c1b;
-  --elevated: #242221;
-  --raised: #2e2b29;
+  /* A green-black, not a neutral black: the ground is ink carrying a trace of
+     Signal Green so the dark bands read as saqi's dark rather than as any
+     product's dark. Hues are pulled from #14A05B, not from the old emerald. */
+  --bg: #071410;
+  --surface: #0d1d17;
+  --elevated: #11241c;
+  --raised: #163024;
 
-  --border: #35312f;
-  --border-strong: #4c4744;
+  --border: #1d3a2d;
+  --border-strong: #2c5642;
 
-  --fg: #faf9f8;
-  --fg-muted: #ada7a3;
-  --fg-dim: #7f7975;
+  --fg: #f4faf6;
+  --fg-muted: #a6bdb0;
+  --fg-dim: #78907f;
 
   --primary: var(--e400);
   --primary-hi: var(--e300);
   --primary-soft: rgba(62, 203, 133, 0.14);
   --primary-text: var(--e300);
 
-  --glass-bg: rgba(46, 43, 41, 0.5);
-  --glass-bg-strong: rgba(29, 28, 27, 0.82);
+  --glass-bg: rgba(22, 48, 36, 0.5);
+  --glass-bg-strong: rgba(13, 29, 23, 0.82);
   --glass-border: rgba(255, 255, 255, 0.1);
   --glass-highlight: rgba(255, 255, 255, 0.07);
   --glass-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.7);
 
-  --wash-a: rgba(255, 255, 255, 0.05);
-  --wash-b: rgba(255, 255, 255, 0.03);
+  --wash-a: rgba(62, 203, 133, 0.1);
+  --wash-b: rgba(20, 160, 91, 0.08);
 }
 
 /* `.ink` paints the band. `.on-ink` only re-points the tokens, for elements
@@ -204,10 +207,13 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  /* A neutral lift off the top edge so the band is not a flat rectangle. This
-     used to be two wide emerald radials, which broke the brand's rule that
-     green is never a background field larger than a button. */
-  background-image: radial-gradient(75% 50% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 70%);
+  /* Two soft Signal Green blooms. This is atmosphere rather than a filled
+     panel — the accent stays reserved for the primary action, the live dot and
+     one highlighted metric, and nothing here is opaque enough to read as a
+     green field. */
+  background-image:
+    radial-gradient(70% 45% at 50% 0%, rgba(62, 203, 133, 0.16), transparent 72%),
+    radial-gradient(45% 40% at 88% 100%, rgba(20, 160, 91, 0.12), transparent 70%);
 }
 .ink-grid::after {
   content: "";
@@ -363,7 +369,7 @@
   border-radius: inherit;
   opacity: 0;
   transition: opacity 0.3s ease;
-  background: radial-gradient(480px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--wash-a) 0%, transparent 60%);
+  background: radial-gradient(480px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--e300) 0%, transparent 60%);
 }
 .spotlight:hover::before {
   opacity: 0.14;

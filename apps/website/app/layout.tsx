@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
-import { ScrollProgress } from "@/components/layout/scroll-progress";
+import { JourneyRail } from "@/components/layout/journey-rail";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ThemeScript } from "@/components/layout/theme-script";
@@ -67,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="grain min-h-full flex flex-col bg-background text-foreground antialiased selection:bg-e200 selection:text-e900">
         <LeadModalProvider>
           <SmoothScroll>
-            <ScrollProgress />
+            <JourneyRail />
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />

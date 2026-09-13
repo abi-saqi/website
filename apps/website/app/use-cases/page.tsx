@@ -60,7 +60,9 @@ export default function UseCasesPage() {
             <h1 className="mt-6 text-balance text-4xl font-semibold leading-[1.1] tracking-[-0.03em] text-fg sm:text-5xl md:text-6xl">
               Every channel in.
               <br />
-              One revenue number out.
+              <span className="bg-gradient-to-r from-e300 via-e400 to-e500 bg-clip-text text-transparent">
+                One revenue number out.
+              </span>
             </h1>
           </Reveal>
           <Reveal delay={0.1}>
