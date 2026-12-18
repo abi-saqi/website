@@ -1,0 +1,59 @@
+name: Deploy website to Namecheap
+
+# Builds the static site and uploads it to Namecheap shared hosting over FTPS.
+# Needs repository secrets: NAMECHEAP_FTP_SERVER, NAMECHEAP_FTP_USERNAME,
+# NAMECHEAP_FTP_PASSWORD (cPanel → FTP Accounts). Skips cleanly until they exist.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-namecheap
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.NAMECHEAP_FTP_SERVER }}
+    steps:
+      - name: Check FTP secrets
+        id: check
+        run: |
+          if [ -z "$FTP_SERVER" ]; then
+            echo "Namecheap FTP secrets are not set; skipping deploy."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.ready == 'true'
+
+      - uses: pnpm/action-setup@v4
+        if: steps.check.outputs.ready == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: "pnpm"
+
+      - run: pnpm install --frozen-lockfile
+        if: steps.check.outputs.ready == 'true'
+
+      - run: pnpm turbo run build --filter=@saqi/website
+        if: steps.check.outputs.ready == 'true'
+
+      - name: Upload to Namecheap
+        if: steps.check.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.NAMECHEAP_FTP_SERVER }}
+          username: ${{ secrets.NAMECHEAP_FTP_USERNAME }}
+          password: ${{ secrets.NAMECHEAP_FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: apps/website/out/
+          server-dir: public_html/

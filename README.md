@@ -50,7 +50,7 @@ pnpm lint / typecheck / build / test   # same pattern, all via turbo, cached per
 - **Conventional Commits**, scoped to a module: `feat(campaigns): add audience live-estimate step`, `fix(ui): correct focus ring on Button`.
 - Every change lands via PR; PRs touching the policy gate or send path get extra review (rare from this repo directly, but the console's campaign/consent screens call into that path).
 - **CI gates** (`.github/workflows/ci.yml`, expanded over time per `saqi-github-publish`): lint, typecheck, build now; module-boundary lint, OpenAPI-client typecheck, route performance budgets, and the widget's <40KB bundle gate get added as those pieces come online. All are hard gates — nothing merges red.
-- **Deploy is Git-driven**: merging to `main` is what ships, via CI. No hand-edited production assets, ever.
+- **Deploy is Git-driven**: merging to `main` builds the static site and uploads it to Namecheap hosting (`.github/workflows/deploy-namecheap.yml`). No hand-edited production assets, ever.
 
 ## Bringing in a Lovable / v0 / HTML export
 

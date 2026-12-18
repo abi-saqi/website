@@ -131,8 +131,8 @@ export function LeadForm({
     }
     setStatus("submitting");
     const body = new URLSearchParams({
-      "form-name": "lead",
       "bot-field": honey,
+      page: window.location.pathname,
       intent,
       name: v.name.trim(),
       email: v.email.trim(),
@@ -146,7 +146,7 @@ export function LeadForm({
       consent: "yes",
     });
     try {
-      const res = await fetch("/__forms.html", {
+      const res = await fetch("/api/lead.php", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: body.toString(),
