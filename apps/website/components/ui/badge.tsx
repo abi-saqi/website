@@ -1,29 +1,33 @@
+import * as React from "react";
+import { Slot } from "radix-ui";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
-import type { ReactNode } from "react";
 
-export function Badge({
-  children,
+const badgeVariants = cva(
+  "inline-flex w-fit shrink-0 items-center justify-center gap-1.5 overflow-hidden whitespace-nowrap rounded-full border px-3 py-1 text-xs font-semibold transition-colors [&>svg]:pointer-events-none [&>svg]:size-3.5",
+  {
+    variants: {
+      variant: {
+        default: "border-e200 bg-e50 text-e700 dark:border-e800 dark:bg-e900/40 dark:text-e300",
+        solid: "border-transparent bg-primary text-primary-foreground",
+        secondary: "border-transparent bg-secondary text-secondary-foreground",
+        outline: "border-border text-muted-foreground",
+      },
+    },
+    defaultVariants: { variant: "default" },
+  },
+);
+
+function Badge({
   className,
-  dot = true,
-}: {
-  children: ReactNode;
-  className?: string;
-  dot?: boolean;
-}) {
+  variant,
+  asChild = false,
+  ...props
+}: React.ComponentProps<"span"> & VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
+  const Comp = asChild ? Slot.Root : "span";
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/80 px-3.5 py-1.5 text-xs font-medium uppercase tracking-wider text-fg-muted backdrop-blur",
-        className
-      )}
-    >
-      {dot && (
-        <span className="relative flex h-1.5 w-1.5">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
-        </span>
-      )}
-      {children}
-    </span>
+    <Comp data-slot="badge" className={cn(badgeVariants({ variant }), className)} {...props} />
   );
 }
+
+export { Badge, badgeVariants };

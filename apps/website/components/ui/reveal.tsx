@@ -1,78 +1,69 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
 
-const variants: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
-  },
+const ease = [0.16, 1, 0.3, 1] as const;
+
+const item: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease } },
 };
 
 export function Reveal({
   children,
   className,
   delay = 0,
-  as = "div",
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
-  as?: "div" | "span";
 }) {
-  const Comp = motion[as];
-  return (
-    <Comp
-      className={cn(className)}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-      variants={variants}
-      transition={{ delay }}
-    >
-      {children}
-    </Comp>
-  );
-}
-
-export function RevealGroup({
-  children,
-  className,
-  stagger = 0.08,
-}: {
-  children: ReactNode;
-  className?: string;
-  stagger?: number;
-}) {
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
-      className={cn(className)}
+      className={className}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-      variants={{
-        hidden: {},
-        visible: { transition: { staggerChildren: stagger } },
-      }}
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      variants={item}
+      transition={{ delay }}
     >
       {children}
     </motion.div>
   );
 }
 
-export function RevealItem({
+export function RevealGroup({
   children,
   className,
+  stagger = 0.07,
 }: {
   children: ReactNode;
   className?: string;
+  stagger?: number;
 }) {
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
   return (
-    <motion.div className={cn(className)} variants={variants}>
+    <motion.div
+      className={className}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      variants={{ hidden: {}, visible: { transition: { staggerChildren: stagger } } }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function RevealItem({ children, className }: { children: ReactNode; className?: string }) {
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
+  return (
+    <motion.div className={className} variants={item}>
       {children}
     </motion.div>
   );

@@ -1,52 +1,66 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { SmoothScroll } from "@/components/layout/smooth-scroll";
-import { ScrollProgress } from "@/components/layout/scroll-progress";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
 import { ThemeScript } from "@/components/layout/theme-script";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { Splash } from "@/components/layout/splash";
+import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { LeadModalProvider } from "@/components/providers/lead-modal-provider";
+import { site } from "@/lib/site";
 
-const inter = Inter({
-  variable: "--font-inter",
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const display = Plus_Jakarta_Sans({
+  variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  display: "swap",
+  weight: ["500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
-  title: "Saqi.ai — Capture, Qualify, and Convert Leads in Real Time",
-  description:
-    "One platform to market, capture, qualify, and convert leads across your website, WhatsApp, and social media — with real-time sentiment insight and a scalable engine built for enterprise sales and marketing teams.",
-  metadataBase: new URL("https://saqi.ai"),
-  openGraph: {
-    title: "Saqi.ai — Capture, Qualify, and Convert Leads in Real Time",
-    description:
-      "The omnichannel engagement platform that unifies lead capture, qualification, campaigns, and real-time customer insight in one place.",
-    type: "website",
+  metadataBase: new URL(site.url),
+  title: {
+    default: "Saqi.ai — The Engagement OS for enterprise growth",
+    template: "%s · Saqi.ai",
   },
+  description: site.description,
+  applicationName: site.name,
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: "Saqi.ai — The Engagement OS for enterprise growth",
+    description: site.description,
+    url: site.url,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Saqi.ai — The Engagement OS",
+    description: site.description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfcfb" },
+    { media: "(prefers-color-scheme: dark)", color: "#050d0a" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} h-full`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>
-      <body className="grain min-h-full flex flex-col bg-background text-foreground antialiased selection:bg-e300 selection:text-e900">
+      <body className="min-h-dvh bg-background text-foreground antialiased">
+        <Splash />
         <LeadModalProvider>
-          <SmoothScroll>
-            <ScrollProgress />
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </SmoothScroll>
+          <ScrollProgress />
+          <SiteHeader />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
         </LeadModalProvider>
       </body>
     </html>

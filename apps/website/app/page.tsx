@@ -1,31 +1,33 @@
-import { Hero } from "@/components/sections/hero";
-import { IndustryStrip } from "@/components/sections/industry-strip";
-import { Problem } from "@/components/sections/problem";
-import { Capture } from "@/components/sections/capture";
-import { OmnichannelTeaser } from "@/components/sections/omnichannel-teaser";
-import { PlatformStory } from "@/components/sections/platform-story";
-import { Architecture } from "@/components/sections/architecture";
-import { Insights } from "@/components/sections/insights";
-import { Integrations } from "@/components/sections/integrations";
-import { Trust } from "@/components/sections/trust";
-import { FAQ } from "@/components/sections/faq";
-import { CTA } from "@/components/sections/cta";
+import { Hero } from "@/components/sections/home/hero";
+import { ChannelStrip } from "@/components/sections/home/channel-strip";
+import { Advantages } from "@/components/sections/home/advantages";
+import { HowItWorks } from "@/components/sections/home/how-it-works";
+import { PlatformTabs } from "@/components/sections/home/platform-tabs";
+import { AgentPlayground } from "@/components/sections/home/agent-playground";
+import { ProductOrbit } from "@/components/sections/home/orbit";
+import { IndustriesShowcase } from "@/components/sections/home/industries";
+import { RoiCalculator } from "@/components/sections/home/roi-calculator";
+import { TrustBand } from "@/components/sections/trust-band";
+import { IntegrationsCloud } from "@/components/sections/integrations-cloud";
+import { Faq } from "@/components/sections/faq";
+import { Cta } from "@/components/sections/cta";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <IndustryStrip />
-      <Problem />
-      <Capture />
-      <OmnichannelTeaser />
-      <PlatformStory />
-      <Architecture />
-      <Insights />
-      <Integrations />
-      <Trust />
-      <FAQ />
-      <CTA />
+      <ChannelStrip />
+      <Advantages />
+      <HowItWorks />
+      <PlatformTabs />
+      <AgentPlayground />
+      <ProductOrbit />
+      <IndustriesShowcase />
+      <RoiCalculator />
+      <TrustBand />
+      <IntegrationsCloud />
+      <Faq />
+      <Cta />
     </>
   );
 }

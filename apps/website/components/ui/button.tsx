@@ -1,61 +1,66 @@
+import * as React from "react";
+import Link from "next/link";
+import { Slot } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
-import type { ReactNode } from "react";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-r-sm text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        primary:
-          "bg-primary text-white hover:bg-primary-hi shadow-[0_1px_0_0_rgba(255,255,255,0.15)_inset]",
-        outline:
-          "border border-border-strong text-fg hover:border-primary hover:text-primary bg-transparent",
-        ghost: "text-fg-muted hover:text-fg hover:bg-raised",
-        soft: "bg-primary-soft text-primary-hi hover:bg-e100",
+        default:
+          "bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_-8px_color-mix(in_oklab,var(--e600)_70%,transparent)] hover:bg-primary-hi",
+        secondary:
+          "border border-input bg-card text-foreground shadow-xs hover:border-primary/50 hover:text-primary",
+        outline: "border border-input bg-transparent hover:bg-accent hover:text-accent-foreground",
+        ghost: "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+        link: "text-primary underline-offset-4 hover:underline",
+        destructive: "bg-destructive text-white hover:bg-destructive/90",
+        inverse: "bg-white text-e900 hover:bg-e50",
+        "inverse-outline": "border border-white/30 text-white hover:bg-white/10",
       },
       size: {
-        default: "h-11 px-6",
+        default: "h-10 px-5",
         sm: "h-9 px-4 text-[13px]",
-        lg: "h-13 px-8 text-base",
+        lg: "h-12 px-7 text-[15px]",
+        icon: "size-10",
       },
     },
-    defaultVariants: {
-      variant: "primary",
-      size: "default",
-    },
-  }
+    defaultVariants: { variant: "default", size: "default" },
+  },
 );
 
-export interface ButtonProps extends VariantProps<typeof buttonVariants> {
-  href?: string;
-  className?: string;
-  children: ReactNode;
-  onClick?: () => void;
-  target?: string;
-  rel?: string;
-}
-
-export function Button({
-  href,
+function Button({
   className,
   variant,
   size,
-  children,
+  asChild = false,
+  href,
   ...props
-}: ButtonProps) {
-  const cls = cn(buttonVariants({ variant, size }), className);
+}: React.ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean;
+    /** Convenience: render as a Next.js link. */
+    href?: string;
+  }) {
+  const cls = cn(buttonVariants({ variant, size, className }));
   if (href) {
     return (
-      <Link href={href} className={cls} {...props}>
-        {children}
+      <Link data-slot="button" href={href} className={cls}>
+        {props.children}
       </Link>
     );
   }
+  const Comp = asChild ? Slot.Root : "button";
   return (
-    <button className={cls} {...props}>
-      {children}
-    </button>
+    <Comp
+      data-slot="button"
+      type={asChild ? undefined : (props.type ?? "button")}
+      className={cls}
+      {...props}
+    />
   );
 }
+
+export { Button, buttonVariants };
