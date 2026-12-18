@@ -18,7 +18,7 @@ const options = [
   {
     icon: Mail,
     title: "Sales",
-    body: "Plans, pilots and procurement.",
+    body: "Pricing, pilots and procurement.",
     href: `mailto:${site.salesEmail}`,
     label: site.salesEmail,
   },

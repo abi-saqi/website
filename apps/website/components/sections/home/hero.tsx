@@ -21,7 +21,7 @@ const words = ["journey", "channel", "conversation", "team"];
 
 const events: { ch: ChannelKey; title: string; body: string }[] = [
   { ch: "whatsapp", title: "New qualified lead", body: "Arjun M. · Score 86 · routed to Priya" },
-  { ch: "voice", title: "Voice AI booked a demo", body: "Thu 4:00 PM · Enterprise plan" },
+  { ch: "voice", title: "Voice AI booked a demo", body: "Thu 4:00 PM · Enterprise demo" },
   { ch: "instagram", title: "Cart recovered", body: "₹12,480 · via DM journey" },
   { ch: "email", title: "Renewal signed", body: "Northwind Retail · ₹48.2 L ARR" },
   { ch: "rcs", title: "Campaign live", body: "Festive Offer · 239K delivered" },

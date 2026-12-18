@@ -39,7 +39,7 @@ export default function PlatformPage() {
               Book a demo <ArrowRight aria-hidden />
             </DemoButton>
             <Button size="lg" variant="secondary" href="/pricing/">
-              See plans
+              Get pricing
             </Button>
           </>
         }

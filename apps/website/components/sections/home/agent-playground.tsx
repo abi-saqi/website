@@ -44,7 +44,7 @@ const scenarios: Scenario[] = [
       { icon: Route, label: "Score 82 → route to Enterprise AE" },
     ],
     reply:
-      "Great question! Volume pricing kicks in at 100+ seats, so you'd be on our Enterprise plan. Could you share your work email? I'll send a tailored quote and book a 15-minute walkthrough with our team.",
+      "Great question! Volume pricing kicks in at 100+ seats, so we'd tailor a quote for your team. Could you share your work email? I'll send a tailored quote and book a 15-minute walkthrough with our team.",
     outcome: "SQL created · ₹36 L pipeline",
   },
   {
