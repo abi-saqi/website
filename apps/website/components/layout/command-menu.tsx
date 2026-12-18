@@ -28,11 +28,11 @@ import { cn } from "@/lib/utils";
 
 const pages = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/platform", label: "Platform overview", icon: Layers },
-  { href: "/integrations", label: "Integrations", icon: Plug },
-  { href: "/security", label: "Security & trust", icon: ShieldCheck },
-  { href: "/pricing", label: "Pricing", icon: Tag },
-  { href: "/contact", label: "Contact sales", icon: Mail },
+  { href: "/platform/", label: "Platform overview", icon: Layers },
+  { href: "/integrations/", label: "Integrations", icon: Plug },
+  { href: "/security/", label: "Security & trust", icon: ShieldCheck },
+  { href: "/pricing/", label: "Pricing", icon: Tag },
+  { href: "/contact/", label: "Contact sales", icon: Mail },
 ];
 
 export function CommandMenu({ className }: { className?: string }) {
@@ -110,7 +110,7 @@ export function CommandMenu({ className }: { className?: string }) {
                   <CommandItem
                     key={m.slug}
                     value={`${m.name} ${m.short}`}
-                    onSelect={() => go(() => router.push(`/platform/${m.slug}`))}
+                    onSelect={() => go(() => router.push(`/platform/${m.slug}/`))}
                   >
                     <m.icon className="text-primary" />
                     <span className="flex-1">{m.name}</span>
@@ -125,7 +125,7 @@ export function CommandMenu({ className }: { className?: string }) {
                   <CommandItem
                     key={i.slug}
                     value={`${i.name} ${i.who}`}
-                    onSelect={() => go(() => router.push(`/solutions/${i.slug}`))}
+                    onSelect={() => go(() => router.push(`/solutions/${i.slug}/`))}
                   >
                     <i.icon className="text-primary" /> {i.name}
                   </CommandItem>

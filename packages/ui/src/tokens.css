@@ -99,8 +99,10 @@
   }
 }
 
-* {
-  border-color: var(--border);
+@layer base {
+  * {
+    border-color: var(--border);
+  }
 }
 
 .font-mono-tabular {

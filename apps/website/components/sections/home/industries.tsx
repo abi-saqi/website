@@ -135,7 +135,7 @@ export function IndustriesShowcase() {
               </div>
               <div className="border-t border-border px-8 py-5 sm:px-10">
                 <Link
-                  href={`/solutions/${ind.slug}`}
+                  href={`/solutions/${ind.slug}/`}
                   className="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
                 >
                   Explore {ind.name} solutions{" "}

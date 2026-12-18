@@ -101,7 +101,7 @@ export function PlatformTabs() {
                   ))}
                 </ul>
                 <Link
-                  href={`/platform/${current.slug}`}
+                  href={`/platform/${current.slug}/`}
                   className="group mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
                 >
                   Explore {current.name}{" "}

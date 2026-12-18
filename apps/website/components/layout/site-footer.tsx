@@ -8,28 +8,28 @@ const cols = [
   {
     title: "Platform",
     links: [
-      { href: "/platform", label: "Overview" },
-      ...modules.slice(0, 7).map((m) => ({ href: `/platform/${m.slug}`, label: m.name })),
+      { href: "/platform/", label: "Overview" },
+      ...modules.slice(0, 7).map((m) => ({ href: `/platform/${m.slug}/`, label: m.name })),
     ],
   },
   {
     title: "More products",
-    links: modules.slice(7).map((m) => ({ href: `/platform/${m.slug}`, label: m.name })),
+    links: modules.slice(7).map((m) => ({ href: `/platform/${m.slug}/`, label: m.name })),
   },
   {
     title: "Solutions",
     links: [
-      { href: "/solutions", label: "All solutions" },
-      ...industries.map((i) => ({ href: `/solutions/${i.slug}`, label: i.name })),
+      { href: "/solutions/", label: "All solutions" },
+      ...industries.map((i) => ({ href: `/solutions/${i.slug}/`, label: i.name })),
     ],
   },
   {
     title: "Company",
     links: [
-      { href: "/integrations", label: "Integrations" },
-      { href: "/security", label: "Security & trust" },
-      { href: "/pricing", label: "Pricing" },
-      { href: "/contact", label: "Contact sales" },
+      { href: "/integrations/", label: "Integrations" },
+      { href: "/security/", label: "Security & trust" },
+      { href: "/pricing/", label: "Pricing" },
+      { href: "/contact/", label: "Contact sales" },
       { href: "/#faq", label: "FAQ" },
     ],
   },

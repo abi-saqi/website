@@ -30,32 +30,32 @@ const teams = [
     label: "Marketing",
     body: "Acquire and nurture at lower CAC",
     icon: Megaphone,
-    href: "/solutions#teams",
+    href: "/solutions/#teams",
   },
   {
     label: "Sales",
     body: "Qualify, route and close faster",
     icon: TrendingUp,
-    href: "/solutions#teams",
+    href: "/solutions/#teams",
   },
   {
     label: "Support & CX",
     body: "Resolve on every channel, 24/7",
     icon: Headset,
-    href: "/solutions#teams",
+    href: "/solutions/#teams",
   },
   {
     label: "Leadership",
     body: "One view of revenue and risk",
     icon: Users,
-    href: "/solutions#teams",
+    href: "/solutions/#teams",
   },
 ];
 
 const simpleLinks = [
-  { href: "/integrations", label: "Integrations" },
-  { href: "/security", label: "Security" },
-  { href: "/pricing", label: "Pricing" },
+  { href: "/integrations/", label: "Integrations" },
+  { href: "/security/", label: "Security" },
+  { href: "/pricing/", label: "Pricing" },
 ];
 
 export function SiteHeader() {
@@ -116,7 +116,10 @@ export function SiteHeader() {
     closeTimer.current = setTimeout(() => setMenu(null), 140);
   }, []);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const isActive = (href: string) => {
+    const h = href.replace(/\/$/, "");
+    return pathname === h || pathname.startsWith(h + "/");
+  };
 
   return (
     <header
@@ -177,7 +180,7 @@ export function SiteHeader() {
                   href={l.href}
                   aria-current={isActive(l.href) ? "page" : undefined}
                   className={cn(
-                    "rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-fg",
+                    "flex items-center rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-fg",
                     isActive(l.href) ? "text-fg" : "text-fg-muted",
                   )}
                 >
@@ -245,7 +248,7 @@ export function SiteHeader() {
                           .map((m) => (
                             <li key={m.slug}>
                               <Link
-                                href={`/platform/${m.slug}`}
+                                href={`/platform/${m.slug}/`}
                                 className="group flex items-start gap-3 rounded-xl p-2 transition-colors hover:bg-raised"
                               >
                                 <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
@@ -304,7 +307,7 @@ export function SiteHeader() {
                     {industries.map((i) => (
                       <li key={i.slug}>
                         <Link
-                          href={`/solutions/${i.slug}`}
+                          href={`/solutions/${i.slug}/`}
                           className="group flex items-start gap-3 rounded-xl p-2 transition-colors hover:bg-raised"
                         >
                           <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
@@ -375,7 +378,7 @@ export function SiteHeader() {
             {modules.map((m) => (
               <Link
                 key={m.slug}
-                href={`/platform/${m.slug}`}
+                href={`/platform/${m.slug}/`}
                 className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-fg hover:bg-raised"
               >
                 <m.icon className="size-4 text-primary" aria-hidden />
@@ -393,7 +396,7 @@ export function SiteHeader() {
             {industries.map((i) => (
               <Link
                 key={i.slug}
-                href={`/solutions/${i.slug}`}
+                href={`/solutions/${i.slug}/`}
                 className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-fg hover:bg-raised"
               >
                 <i.icon className="size-4 text-primary" aria-hidden />
@@ -401,7 +404,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </MobileGroup>
-          {[...simpleLinks, { href: "/contact", label: "Contact" }].map((l) => (
+          {[...simpleLinks, { href: "/contact/", label: "Contact" }].map((l) => (
             <Link
               key={l.href}
               href={l.href}

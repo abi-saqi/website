@@ -92,7 +92,7 @@ export function ProductOrbit() {
                 style={{ left: `${x}%`, top: `${y}%` }}
               >
                 <Link
-                  href={`/platform/${m.slug}`}
+                  href={`/platform/${m.slug}/`}
                   onMouseEnter={() => setHover(m.slug)}
                   onFocus={() => setHover(m.slug)}
                   onBlur={() => setHover(null)}
@@ -127,7 +127,7 @@ export function ProductOrbit() {
         {modules.map((m) => (
           <li key={m.slug}>
             <Link
-              href={`/platform/${m.slug}`}
+              href={`/platform/${m.slug}/`}
               className="flex h-full flex-col gap-2 rounded-2xl border border-border bg-card p-4 shadow-card"
             >
               <m.icon className="size-5 text-primary" aria-hidden />
